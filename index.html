@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Подарок для Мубины</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <div id="bubble" aria-live="polite"></div>
+
+    <div id="stage">
+      <svg id="scenery" viewBox="0 0 460 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffdce8"/>
+            <stop offset="62%" stop-color="#fff0f5"/>
+          </linearGradient>
+          <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7b7d2"/>
+            <stop offset="48%" stop-color="#ffd2c8"/>
+            <stop offset="100%" stop-color="#ffe7c7"/>
+          </linearGradient>
+          <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dbf0cf"/>
+            <stop offset="100%" stop-color="#c9e6ba"/>
+          </linearGradient>
+          <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cce8be"/>
+            <stop offset="100%" stop-color="#b5dba2"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe799" stop-opacity=".9"/>
+            <stop offset="60%" stop-color="#ffe799" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#ffe799" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="460" height="240" fill="url(#skyGrad)"/>
+        <rect id="sky-sunset" width="460" height="240" fill="url(#sunsetGrad)"/>
+
+        <!-- Солнышко -->
+        <g id="sun">
+          <circle cx="82" cy="52" r="48" fill="url(#sunGlow)"/>
+          <circle cx="82" cy="52" r="20" fill="#ffe184" stroke="#f7cb5c" stroke-width="2"/>
+        </g>
+
+        <!-- Облака -->
+        <g class="cloud cloud-1" fill="#fffdfb" opacity=".92">
+          <circle cx="170" cy="48" r="14"/>
+          <circle cx="188" cy="43" r="18"/>
+          <circle cx="206" cy="49" r="13"/>
+          <rect x="168" y="47" width="40" height="15" rx="7.5"/>
+        </g>
+        <g class="cloud cloud-2" fill="#fffdfb" opacity=".88">
+          <circle cx="344" cy="60" r="12"/>
+          <circle cx="360" cy="55" r="16"/>
+          <circle cx="376" cy="61" r="11"/>
+          <rect x="342" y="59" width="36" height="13" rx="6.5"/>
+        </g>
+
+        <!-- Парящие лепестки -->
+        <g class="petals" fill="#ffb8cf" opacity=".82">
+          <ellipse class="petal p1" cx="115" cy="36" rx="4.2" ry="2.6" transform="rotate(25 115 36)"/>
+          <ellipse class="petal p2" cx="258" cy="24" rx="3.8" ry="2.4" transform="rotate(-18 258 24)"/>
+          <ellipse class="petal p3" cx="388" cy="42" rx="4" ry="2.5" transform="rotate(32 388 42)"/>
+          <ellipse class="petal p4" cx="198" cy="70" rx="3.5" ry="2.2" transform="rotate(-30 198 70)"/>
+        </g>
+
+        <!-- Холмы и лужайка -->
+        <path d="M0 144 Q115 118 235 138 T460 132 L460 240 L0 240 Z" fill="url(#hillFar)"/>
+        <path d="M0 156 Q130 140 265 154 T460 148 L460 240 L0 240 Z" fill="url(#hillNear)"/>
+        <path d="M0 156 Q130 140 265 154 T460 148" fill="none" stroke="#a6cf92" stroke-width="2" opacity=".7"/>
+
+        <!-- Бабочка -->
+        <g class="butterfly" transform="translate(324 102)">
+          <g class="bfly-wings" fill="#ff9ebb" stroke="#c93f6d" stroke-width="1.3" stroke-linejoin="round">
+            <ellipse cx="-4.5" cy="-3" rx="4.8" ry="3.8" transform="rotate(-22 -4.5 -3)"/>
+            <ellipse cx="4.5" cy="-3" rx="4.8" ry="3.8" transform="rotate(22 4.5 -3)"/>
+            <ellipse cx="-3.5" cy="2.5" rx="3.4" ry="2.8" fill="#ffd166"/>
+            <ellipse cx="3.5" cy="2.5" rx="3.4" ry="2.8" fill="#ffd166"/>
+          </g>
+          <line x1="0" y1="-4" x2="0" y2="5" stroke="#5e3c54" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- Светлячки (появляются на закате) -->
+        <g id="fireflies" fill="#ffe799">
+          <circle class="ff f1" cx="76" cy="176" r="2.6"/>
+          <circle class="ff f2" cx="152" cy="154" r="2.2"/>
+          <circle class="ff f3" cx="292" cy="164" r="2.8"/>
+          <circle class="ff f4" cx="378" cy="142" r="2.4"/>
+          <circle class="ff f5" cx="416" cy="182" r="2.2"/>
+        </g>
+
+        <!-- Травинки и цветочки -->
+        <g stroke="#96c381" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M36 196 q-3-8 -7-11 M39 196 q2-9 6-12"/>
+          <path d="M126 174 q-2-7 -5-9 M129 174 q2-7 5-10"/>
+          <path d="M398 188 q-3-8 -6-10 M402 188 q2-8 6-11"/>
+          <path d="M252 214 q-2-6 -5-9 M255 214 q2-7 5-9"/>
+        </g>
+        <g>
+          <g transform="translate(56 208)">
+            <circle cx="-4" cy="0" r="3.2" fill="#fffdfb"/>
+            <circle cx="4" cy="0" r="3.2" fill="#fffdfb"/>
+            <circle cx="0" cy="-4" r="3.2" fill="#fffdfb"/>
+            <circle cx="0" cy="4" r="3.2" fill="#fffdfb"/>
+            <circle r="2.6" fill="#ffd166"/>
+          </g>
+          <g transform="translate(362 204)">
+            <circle cx="-3.6" cy="0" r="2.8" fill="#ffd6e5"/>
+            <circle cx="3.6" cy="0" r="2.8" fill="#ffd6e5"/>
+            <circle cx="0" cy="-3.6" r="2.8" fill="#ffd6e5"/>
+            <circle cx="0" cy="3.6" r="2.8" fill="#ffd6e5"/>
+            <circle r="2.3" fill="#ffd166"/>
+          </g>
+          <g transform="translate(164 218)">
+            <circle cx="-3" cy="0" r="2.5" fill="#fffdfb"/>
+            <circle cx="3" cy="0" r="2.5" fill="#fffdfb"/>
+            <circle cx="0" cy="-3" r="2.5" fill="#fffdfb"/>
+            <circle cx="0" cy="3" r="2.5" fill="#fffdfb"/>
+            <circle r="2" fill="#ffd166"/>
+          </g>
+          <g transform="translate(414 170)">
+            <circle cx="-3" cy="0" r="2.5" fill="#fffdfb"/>
+            <circle cx="3" cy="0" r="2.5" fill="#fffdfb"/>
+            <circle cx="0" cy="-3" r="2.5" fill="#fffdfb"/>
+            <circle cx="0" cy="3" r="2.5" fill="#fffdfb"/>
+            <circle r="2" fill="#ffd166"/>
+          </g>
+        </g>
+      </svg>
+
+      <button class="actor" id="gift" aria-label="Подарок">
+        <svg viewBox="0 0 110 110">
+          <ellipse class="shadow" cx="55" cy="100" rx="38" ry="6" fill="#7aa86a" opacity=".32"/>
+          <g class="box-wrap">
+            <!-- Блестки при открытии -->
+            <g class="sparkles" fill="#ffd166">
+              <path d="M36 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+              <path d="M74 22l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6Z"/>
+              <circle cx="55" cy="18" r="3" fill="#ff7fa8"/>
+            </g>
+
+            <!-- Коробка -->
+            <rect x="16" y="45" width="78" height="53" rx="8" fill="#8fb8f0" stroke="#5e7eb0" stroke-width="2.4"/>
+            <rect x="20" y="47" width="12" height="47" rx="4" fill="#a8caf7" opacity=".55"/>
+            <circle cx="29" cy="64" r="3" fill="#b7d4fa" opacity=".8"/>
+            <circle cx="81" cy="78" r="3.5" fill="#b7d4fa" opacity=".8"/>
+            <circle cx="31" cy="84" r="2.5" fill="#b7d4fa" opacity=".8"/>
+            <!-- Тень под крышкой -->
+            <rect x="17" y="46" width="76" height="7" fill="#6f9ad6" opacity=".45"/>
+            <!-- Вертикальная лента -->
+            <rect x="47" y="45" width="16" height="53" fill="#ffd166" stroke="#d99a26" stroke-width="2"/>
+            <rect x="50" y="46" width="4" height="51" fill="#ffe49e" opacity=".7"/>
+
+            <!-- Крышка и бант -->
+            <g id="lid">
+              <rect x="10" y="30" width="90" height="19" rx="6" fill="#a9caf7" stroke="#5e7eb0" stroke-width="2.4"/>
+              <rect x="14" y="33" width="82" height="4" rx="2" fill="#cbe0fc" opacity=".7"/>
+              <rect x="47" y="30" width="16" height="19" fill="#ffd166" stroke="#d99a26" stroke-width="2"/>
+              <path d="M54 30 C34 4 15 24 50 30 Z" fill="#ffd166" stroke="#d99a26" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M56 30 C76 4 95 24 60 30 Z" fill="#ffd166" stroke="#d99a26" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M48 30 C38 14 27 22 46 28" fill="none" stroke="#ffe7a8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M62 30 C72 14 83 22 64 28" fill="none" stroke="#ffe7a8" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="55" cy="29" rx="7.5" ry="6" fill="#ffca4b" stroke="#d99a26" stroke-width="2"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+
+      <button class="actor" id="sheep" aria-label="Овечка">
+        <svg viewBox="0 0 130 130">
+          <ellipse class="shadow" cx="65" cy="119" rx="34" ry="6" fill="#7aa86a" opacity=".32"/>
+          <g class="legs" fill="#6b4a5e" stroke="#4a2f45" stroke-width="2" stroke-linejoin="round">
+            <g class="leg">
+              <rect x="38" y="94" width="10" height="22" rx="5"/>
+              <rect x="38" y="110" width="10" height="6" rx="3" fill="#4a2f45"/>
+            </g>
+            <g class="leg">
+              <rect x="52" y="96" width="10" height="22" rx="5"/>
+              <rect x="52" y="112" width="10" height="6" rx="3" fill="#4a2f45"/>
+            </g>
+            <g class="leg">
+              <rect x="68" y="96" width="10" height="22" rx="5"/>
+              <rect x="68" y="112" width="10" height="6" rx="3" fill="#4a2f45"/>
+            </g>
+            <g class="leg">
+              <rect x="82" y="94" width="10" height="22" rx="5"/>
+              <rect x="82" y="110" width="10" height="6" rx="3" fill="#4a2f45"/>
+            </g>
+          </g>
+
+          <g id="body">
+            <!-- Пушистый хвостик -->
+            <circle cx="22" cy="70" r="10" fill="#fffdfb" stroke="#e4c2ce" stroke-width="2.6"/>
+
+            <!-- Шерстка туловища -->
+            <g fill="#fffdfb" stroke="#e4c2ce" stroke-width="2.8">
+              <circle cx="33" cy="79" r="18"/>
+              <circle cx="48" cy="92" r="17"/>
+              <circle cx="74" cy="94" r="18"/>
+              <circle cx="96" cy="79" r="18"/>
+              <circle cx="95" cy="56" r="18"/>
+              <circle cx="77" cy="40" r="19"/>
+              <circle cx="50" cy="40" r="19"/>
+              <circle cx="32" cy="57" r="18"/>
+            </g>
+            <ellipse cx="64" cy="70" rx="40" ry="34" fill="#fffdfb"/>
+            <ellipse cx="64" cy="86" rx="30" ry="14" fill="#fdf2f6" opacity=".8"/>
+
+            <!-- Голова (отдельная группа для плавного наклона при толкании) -->
+            <g id="head">
+              <!-- Ушки -->
+              <g fill="#f5c3b8" stroke="#dfb0a6" stroke-width="2">
+                <ellipse cx="32" cy="64" rx="13" ry="7.2" transform="rotate(-24 32 64)"/>
+                <ellipse cx="96" cy="64" rx="13" ry="7.2" transform="rotate(24 96 64)"/>
+              </g>
+              <g fill="#f29eb0" opacity=".45">
+                <ellipse cx="32" cy="64.5" rx="7" ry="3.5" transform="rotate(-24 32 64.5)"/>
+                <ellipse cx="96" cy="64.5" rx="7" ry="3.5" transform="rotate(24 96 64.5)"/>
+              </g>
+
+              <!-- Мордочка -->
+              <ellipse cx="64" cy="73" rx="30" ry="25.5" fill="#ffe3d6" stroke="#edd0c4" stroke-width="2"/>
+
+              <!-- Чёлка -->
+              <g fill="#fffdfb" stroke="#e4c2ce" stroke-width="2.2">
+                <circle cx="51" cy="50" r="10"/>
+                <circle cx="64" cy="47" r="11.5"/>
+                <circle cx="77" cy="51" r="9.5"/>
+              </g>
+              <ellipse cx="64" cy="52" rx="18" ry="8" fill="#fffdfb"/>
+
+              <!-- Глазки -->
+              <g class="eye">
+                <circle cx="52" cy="71" r="6.5" fill="#3b2336"/>
+                <circle cx="54.2" cy="68.5" r="2.4" fill="#fff"/>
+                <circle cx="50" cy="73" r="1.1" fill="#fff" opacity=".8"/>
+              </g>
+              <g class="eye">
+                <circle cx="76" cy="71" r="6.5" fill="#3b2336"/>
+                <circle cx="78.2" cy="68.5" r="2.4" fill="#fff"/>
+                <circle cx="74" cy="73" r="1.1" fill="#fff" opacity=".8"/>
+              </g>
+
+              <!-- Счастливые глазки при поглаживании (.pet) -->
+              <g class="happy-eyes" stroke="#3b2336" stroke-width="2.6" stroke-linecap="round" fill="none">
+                <path d="M46 72 Q52 65 58 72"/>
+                <path d="M70 72 Q76 65 82 72"/>
+              </g>
+
+              <!-- Закрытые глазки («честно не подглядываю!») -->
+              <g class="closed-eyes" stroke="#3b2336" stroke-width="2.6" stroke-linecap="round" fill="none">
+                <path d="M45 70 Q52 77 59 70"/>
+                <path d="M46 73 l-2.5 2.2 M52 74.5 l0 2.6"/>
+                <path d="M69 70 Q76 77 83 70"/>
+                <path d="M82 73 l2.5 2.2 M76 74.5 l0 2.6"/>
+              </g>
+
+              <!-- Бровки при усилии (появляются при .push) -->
+              <g class="effort-brows" stroke="#5e3c54" stroke-width="2.2" stroke-linecap="round" fill="none">
+                <path d="M46 61 l9 3"/>
+                <path d="M82 61 l-9 3"/>
+              </g>
+
+              <!-- Румянец -->
+              <g class="blush" fill="#ff9db5" opacity=".72">
+                <ellipse cx="43" cy="80" rx="6" ry="3.8"/>
+                <ellipse cx="85" cy="80" rx="6" ry="3.8"/>
+              </g>
+
+              <!-- Носик и улыбка -->
+              <path d="M62 76 L66 76 L64 78.5 Z" fill="#e68fa3"/>
+              <path d="M58 81 q3 5 6 0 q3 5 6 0" fill="none" stroke="#6b4a5e" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Бантик -->
+              <g transform="translate(87 35) rotate(18)" fill="#ff7fa8" stroke="#c93f6d" stroke-width="2" stroke-linejoin="round">
+                <path d="M0 0 C-23 -19 -25 17 0 3 Z"/>
+                <path d="M0 0 C23 -19 25 17 0 3 Z"/>
+                <circle cy="1.5" r="5.6"/>
+              </g>
+
+              <!-- Праздничный колпак -->
+              <g id="hat">
+                <path d="M35 34 L42 -1 L59 28 Z" fill="#8fb8f0" stroke="#5e7eb0" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M39 20 L54 19 M37 28 L57 25" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="42" cy="-1" r="6" fill="#ffd166" stroke="#d99a26" stroke-width="1.8"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <span id="sheep-pop" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" id="sound-btn" aria-label="Включить или выключить звук" title="Музыка и звуки">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+          <path d="M21 9l-6 6M15 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="panel"></div>
+  </main>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</body>
+</html>

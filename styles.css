@@ -1,0 +1,1406 @@
+/* Единый стиль: мягкое розовое утро, округлые контуры и плавная сценарная анимация */
+:root {
+  color-scheme: light;
+  --sky: #ffe4ec;
+  --sky-soft: #fff2f6;
+  --grass: #cce8be;
+  --ink: #4a2f45;
+  --ink-soft: #7b5973;
+  --pink: #ff7fa8;
+  --pink-border: #f4b7cb;
+  --deep: #c93f6d;
+  --deep-shadow: #9e2d53;
+  --white: #fffdfb;
+  --gold: #ffd166;
+  --gold-border: #d99a26;
+  --card-shadow: 0 10px 26px rgba(124, 54, 86, 0.11);
+  --soft-border: 2.5px solid #f4c6d5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 20%, #fff5f8 0%, var(--sky) 60%, #fcd5e2 100%);
+  color: var(--ink);
+  font: 600 17px/1.45 Nunito, system-ui, sans-serif;
+  padding-top: clamp(18px, calc(50dvh - 285px), 108px);
+  padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+main {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* Облачко речи: фиксированная высота исключает скачки сцены при наборе текста */
+#bubble {
+  position: relative;
+  background: var(--white);
+  border: var(--soft-border);
+  border-radius: 24px;
+  padding: 12px 20px;
+  height: 92px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.04rem;
+  line-height: 1.32;
+  font-weight: 700;
+  box-shadow: var(--card-shadow);
+}
+
+#bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 34%;
+  border: 11px solid transparent;
+  border-bottom: 0;
+  border-top-color: #f4c6d5;
+}
+
+#bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -8.5px;
+  left: calc(34% + 1.5px);
+  border: 9.5px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--white);
+}
+
+/* Сцена-лужайка */
+#stage {
+  position: relative;
+  width: 100%;
+  height: 246px;
+  overflow: hidden;
+  border-radius: 28px;
+  border: var(--soft-border);
+  background: var(--sky-soft);
+  box-shadow: var(--card-shadow), inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+}
+
+#scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.cloud-1 {
+  animation: cloudDrift 18s ease-in-out infinite alternate;
+}
+
+.cloud-2 {
+  animation: cloudDrift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+
+/* Закат, лепестки, бабочка и светлячки */
+#sky-sunset {
+  opacity: 0;
+  transition: opacity 2.2s ease;
+}
+
+#stage.sunset #sky-sunset {
+  opacity: 1;
+}
+
+#sun {
+  transition: transform 2.2s ease;
+}
+
+#stage.sunset #sun {
+  transform: translate(12px, 24px);
+}
+
+.petal {
+  animation: petalFloat 6.5s ease-in-out infinite alternate;
+}
+
+.petal.p2 {
+  animation-duration: 7.8s;
+  animation-delay: -2s;
+}
+
+.petal.p3 {
+  animation-duration: 6.2s;
+  animation-delay: -3.5s;
+}
+
+.petal.p4 {
+  animation-duration: 8.4s;
+  animation-delay: -1s;
+}
+
+@keyframes petalFloat {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(14px, 18px) rotate(18deg);
+  }
+  100% {
+    transform: translate(-8px, 34px) rotate(-12deg);
+  }
+}
+
+.butterfly {
+  animation: bflyPath 11s ease-in-out infinite alternate;
+}
+
+.bfly-wings {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bflyFlap .28s ease-in-out infinite alternate;
+}
+
+@keyframes bflyPath {
+  0% {
+    transform: translate(316px, 102px);
+  }
+  33% {
+    transform: translate(348px, 84px);
+  }
+  66% {
+    transform: translate(376px, 96px);
+  }
+  100% {
+    transform: translate(332px, 78px);
+  }
+}
+
+@keyframes bflyFlap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(.42);
+  }
+}
+
+#fireflies {
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+#stage.sunset #fireflies {
+  opacity: 1;
+}
+
+.ff {
+  animation: fireflyGlow 2.4s ease-in-out infinite alternate;
+}
+
+.ff.f2 { animation-delay: .6s; }
+.ff.f3 { animation-delay: 1.1s; }
+.ff.f4 { animation-delay: 1.7s; }
+.ff.f5 { animation-delay: .3s; }
+
+@keyframes fireflyGlow {
+  0% {
+    opacity: .25;
+    transform: translateY(0) scale(.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-7px) scale(1.25);
+  }
+}
+
+/* Персонажи */
+.actor {
+  position: absolute;
+  bottom: 28px;
+  width: 132px;
+  transform: translateX(-50%);
+  transition: left 1.1s cubic-bezier(.42, 0, .58, 1), bottom .35s ease;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#sheep {
+  left: 35%;
+  z-index: 2;
+}
+
+#gift {
+  left: 65%;
+  width: 114px;
+  z-index: 1;
+}
+
+.actor svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.actor svg,
+.box-wrap {
+  transition: transform .35s cubic-bezier(.34, 1.4, .64, 1);
+  transform-origin: 50% 90%;
+}
+
+/* Дыхание, моргание, голова и шаг овечки */
+#body {
+  animation: breathe 2.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+  transition: transform .42s cubic-bezier(.34, 1.25, .64, 1);
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.025, .975);
+  }
+}
+
+#head {
+  transform-origin: 64px 72px;
+  transition: transform .42s cubic-bezier(.34, 1.35, .64, 1);
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 3.8s infinite;
+}
+
+@keyframes blink {
+  0%, 93%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(.08);
+  }
+}
+
+.effort-brows,
+.happy-eyes,
+.closed-eyes {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.pet .eye,
+.eyes-closed .eye {
+  opacity: 0;
+}
+
+.pet .happy-eyes {
+  opacity: 1;
+}
+
+.eyes-closed .happy-eyes {
+  opacity: 0;
+}
+
+.eyes-closed .closed-eyes {
+  opacity: 1;
+}
+
+.blush {
+  transition: opacity .25s ease, transform .25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pet .blush {
+  opacity: .95;
+  transform: scale(1.18);
+}
+
+#sheep-pop {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.pop-tag {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 2px solid #f4b7cb;
+  color: var(--deep);
+  font: 800 .78rem/1.1 Nunito, system-ui, sans-serif;
+  box-shadow: 0 4px 10px rgba(124, 54, 86, 0.14);
+  animation: popFloat 1.05s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.pop-tag svg {
+  width: 12px;
+  height: 12px;
+  color: var(--pink);
+}
+
+@keyframes popFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -2px) scale(1.04);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px) scale(.92);
+  }
+}
+
+/* Кнопка звука в углу сцены */
+#sound-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 253, 251, 0.9);
+  border: 2px solid #f4b7cb;
+  color: var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(124, 54, 86, 0.12);
+  transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+#sound-btn:hover {
+  transform: scale(1.06);
+  border-color: var(--pink);
+}
+
+#sound-btn:active {
+  transform: scale(.95);
+}
+
+#sound-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+#sound-btn .icon-sound-off {
+  display: none;
+}
+
+#sound-btn.muted .icon-sound-on {
+  display: none;
+}
+
+#sound-btn.muted .icon-sound-off {
+  display: block;
+}
+
+/* Индикатор прогресса викторины */
+.quiz-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.quiz-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #f4c6d5;
+  transition: width .3s ease, background-color .3s ease;
+}
+
+.quiz-dot.done {
+  background: var(--pink);
+}
+
+.quiz-dot.current {
+  width: 22px;
+  background: var(--deep);
+}
+
+.walk .leg {
+  animation: step .28s ease-in-out infinite alternate;
+}
+
+.walk .leg:nth-of-type(2n) {
+  animation-delay: .14s;
+}
+
+.walk.push .leg {
+  animation: pushStep .34s ease-in-out infinite alternate;
+}
+
+.walk.push .leg:nth-of-type(2n) {
+  animation-delay: .17s;
+}
+
+@keyframes step {
+  to {
+    transform: translateY(-6.5px);
+  }
+}
+
+@keyframes pushStep {
+  to {
+    transform: translate(-1.5px, -5px);
+  }
+}
+
+.flip svg {
+  transform: scaleX(-1);
+}
+
+/* Состояние толкания: овечка упирается и чуть наклоняет голову вперёд */
+.push #body {
+  animation: pushLean .55s ease-in-out infinite alternate;
+}
+
+.push #head {
+  transform: rotate(13deg) translate(3px, 4px);
+}
+
+.push .effort-brows {
+  opacity: 1;
+}
+
+@keyframes pushLean {
+  from {
+    transform: rotate(3.5deg) translateY(1px);
+  }
+  to {
+    transform: rotate(5.5deg) translateY(2.5px);
+  }
+}
+
+/* Реакция коробки при толкании */
+#gift.pushed-right .box-wrap {
+  transform: rotate(3.5deg) translateX(2px);
+}
+
+#gift.pushed-left .box-wrap {
+  transform: rotate(-3.5deg) translateX(-2px);
+}
+
+/* Прыжок и качание головой */
+.hop svg {
+  animation: hop .45s cubic-bezier(.34, 1.35, .64, 1) 2;
+}
+
+@keyframes hop {
+  50% {
+    translate: 0 -22px;
+  }
+}
+
+.no svg {
+  animation: no .26s ease-in-out 3;
+}
+
+@keyframes no {
+  25% {
+    rotate: -8deg;
+  }
+  75% {
+    rotate: 8deg;
+  }
+}
+
+/* Праздничный колпак и крышка подарка */
+#hat {
+  display: none;
+}
+
+.party #hat {
+  display: inline;
+}
+
+#lid {
+  transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .7s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.opened #lid {
+  transform: translate(42px, -92px) rotate(38deg);
+  opacity: 0;
+}
+
+.sparkles {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity .35s ease, transform .6s cubic-bezier(.34, 1.56, .64, 1);
+  transform: translateY(12px) scale(.6);
+}
+
+.opened .sparkles {
+  opacity: 1;
+  transform: translateY(-6px) scale(1);
+}
+
+/* Нижняя панель действий */
+#panel {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.fade-in {
+  animation: panelFadeIn .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button {
+  font: 800 1rem Nunito, system-ui, sans-serif;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+
+.btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--white);
+  border: 2.5px solid var(--pink-border);
+  border-radius: 999px;
+  padding: 13px 20px;
+  box-shadow: 0 4px 0 #f2c5d4, 0 8px 18px rgba(124, 54, 86, 0.08);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, opacity .25s ease;
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--pink);
+  box-shadow: 0 5px 0 #f0b0c5, 0 10px 20px rgba(124, 54, 86, 0.12);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #f0b0c5;
+}
+
+.btn.main {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--white);
+  box-shadow: 0 4px 0 var(--deep-shadow), 0 8px 20px rgba(201, 63, 109, 0.24);
+}
+
+.btn.main:hover:not(:disabled) {
+  border-color: var(--deep);
+  background: #d44675;
+  box-shadow: 0 5px 0 var(--deep-shadow), 0 10px 22px rgba(201, 63, 109, 0.28);
+}
+
+.btn.main:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--deep-shadow);
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: default;
+  transform: none;
+}
+
+/* Рулетка купонов */
+.reel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--white);
+  border: var(--soft-border);
+  border-radius: 24px;
+  padding: 16px 0;
+  box-shadow: var(--card-shadow);
+}
+
+.reel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(255, 253, 251, 0.9) 0%, transparent 18%, transparent 82%, rgba(255, 253, 251, 0.9) 100%);
+}
+
+.reel::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 50%;
+  width: 112px;
+  margin-left: -56px;
+  border: 3.5px solid var(--deep);
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px rgba(255, 253, 251, 0.8);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.strip {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.card {
+  width: 104px;
+  margin: 0 4px;
+  height: 112px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff5f9 0%, var(--sky) 100%);
+  border: 2px solid #f7cddb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.card-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Настоящий розовенький подарочный купон */
+.coupon-ticket {
+  position: relative;
+  width: 100%;
+  min-height: 176px;
+  display: flex;
+  align-items: stretch;
+  text-align: left;
+  filter: drop-shadow(0 10px 22px rgba(164, 58, 102, 0.16));
+}
+
+.ticket-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ticket-main {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 71%;
+  padding: 16px 14px 15px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 251, 0.85);
+  border: 1.5px solid #ef9cba;
+  color: var(--deep);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ticket-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticket-medallion {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2.5px solid #f09fba;
+  box-shadow: inset 0 2px 6px rgba(201, 63, 109, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.ticket-medallion svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ticket-info {
+  min-width: 0;
+}
+
+.ticket-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 3px;
+}
+
+.ticket-for {
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--deep);
+  margin: 0 0 2px;
+}
+
+.ticket-desc {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.ticket-note {
+  font-size: .66rem;
+  font-weight: 700;
+  color: #8f5c78;
+  letter-spacing: .02em;
+}
+
+.ticket-stub {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 29%;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.ticket-serial {
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--deep);
+  letter-spacing: .06em;
+}
+
+.ticket-stamp {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px dashed var(--deep);
+  background: rgba(255, 253, 251, 0.55);
+  color: var(--deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: .56rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  transform: rotate(-10deg);
+}
+
+.ticket-stamp svg {
+  width: 16px;
+  height: 16px;
+  margin-bottom: 2px;
+}
+
+.ticket-barcode {
+  width: 68px;
+  height: 22px;
+  opacity: .72;
+}
+
+.ticket-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Анимация конверта и письма */
+.envelope-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 0 12px;
+  perspective: 900px;
+}
+
+.envelope {
+  position: relative;
+  width: 268px;
+  height: 168px;
+  animation: envPop .48s cubic-bezier(.34, 1.45, .64, 1) both;
+}
+
+@keyframes envPop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: #f8b7cf;
+  border: 2.5px solid #e286a9;
+  box-shadow: var(--card-shadow);
+  z-index: 0;
+}
+
+.env-sheet {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 12px;
+  height: 142px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 2px solid #f1c6d5;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+  transition: transform .72s cubic-bezier(.22, 1, .36, 1), box-shadow .72s ease;
+  box-shadow: 0 4px 12px rgba(124, 54, 86, 0.08);
+}
+
+.env-sheet-title {
+  font: 700 1.25rem/1.1 Caveat, cursive;
+  color: var(--deep);
+  text-align: left;
+}
+
+.env-sheet-line {
+  height: 6px;
+  border-radius: 999px;
+  background: #f6dce6;
+}
+
+.env-sheet-line.short {
+  width: 68%;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-front svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 98px;
+  z-index: 4;
+  transform-origin: top center;
+  transform: perspective(700px) rotateX(0deg);
+  transition: transform .62s cubic-bezier(.4, 0, .2, 1), z-index 0s linear .25s;
+  pointer-events: none;
+}
+
+.env-flap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 84px;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--white);
+  border: 2.5px solid #fff5f8;
+  box-shadow: 0 4px 10px rgba(158, 45, 83, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: transform .32s cubic-bezier(.34, 1.56, .64, 1), opacity .28s ease;
+}
+
+.env-seal svg {
+  width: 18px;
+  height: 18px;
+}
+
+.env-hearts {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 120px;
+  margin-left: -60px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.env-heart {
+  position: absolute;
+  opacity: 0;
+}
+
+.envelope.unsealing .env-seal {
+  transform: scale(1.25);
+  opacity: 0;
+}
+
+.envelope.unsealing .env-flap {
+  transform: perspective(700px) rotateX(175deg);
+  z-index: 1;
+}
+
+.envelope.pull-out .env-sheet {
+  transform: translateY(-74px) scale(1.04);
+  box-shadow: 0 14px 28px rgba(124, 54, 86, 0.16);
+}
+
+.envelope.pull-out .env-heart {
+  animation: floatHeart 1.15s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.envelope.pull-out .env-heart:nth-child(1) {
+  left: 16px;
+  animation-delay: .05s;
+}
+
+.envelope.pull-out .env-heart:nth-child(2) {
+  left: 52px;
+  animation-delay: .16s;
+}
+
+.envelope.pull-out .env-heart:nth-child(3) {
+  left: 86px;
+  animation-delay: .26s;
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-56px) scale(1.1);
+  }
+}
+
+.envelope-stage.fading {
+  opacity: 0;
+  transform: translateY(-10px) scale(.96);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+/* Раскрытое письмо */
+.letter {
+  background: var(--white);
+  border: var(--soft-border);
+  border-radius: 22px;
+  padding: 24px 22px;
+  text-align: left;
+  font: 600 1.48rem/1.38 Caveat, cursive;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-shadow: var(--card-shadow);
+  background-image: linear-gradient(transparent 95%, #f8e3eb 96%);
+  background-size: 100% 2.04rem;
+  background-position: 0 22px;
+  transform-origin: top center;
+  animation: letterUnfold .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes letterUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.letter p {
+  margin: 0;
+  opacity: 0;
+  animation: letterLine .45s ease forwards;
+}
+
+@keyframes letterLine {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Торт со свечками */
+.cake-card {
+  width: 100%;
+  background: radial-gradient(circle at 50% 35%, #fff6f9 0%, #ffe0ec 55%, #f8c6db 100%);
+  border: var(--soft-border);
+  border-radius: 26px;
+  padding: 20px 18px 18px;
+  box-shadow: var(--card-shadow), inset 0 0 28px rgba(255, 224, 150, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cake-card.all-out {
+  cursor: default;
+}
+
+.cake-svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 90%;
+}
+
+.cake-svg.cake-bounce {
+  animation: cakeBounce .38s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes cakeBounce {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.04, .95); }
+  100% { transform: scale(1, 1); }
+}
+
+.candle-hit {
+  cursor: pointer;
+}
+
+.flame-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: haloPulse 1.1s ease-in-out infinite alternate;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.candle-hit.out .flame-halo {
+  opacity: 0;
+  transform: scale(.3);
+  animation: none;
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: flicker .42s ease-in-out infinite alternate;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.candle-hit.out .flame {
+  opacity: 0;
+  transform: scale(.2);
+  animation: none;
+}
+
+.smoke {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.candle-hit.out .smoke {
+  animation: smokeRise .95s ease-out forwards;
+}
+
+.wish-star {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.candle-hit.out .wish-star {
+  animation: wishFloat 1.15s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes haloPulse {
+  from {
+    opacity: .55;
+    transform: scale(.92);
+  }
+  to {
+    opacity: .92;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+  to {
+    transform: scale(1.07, .92) rotate(3.5deg);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(.6);
+  }
+  30% {
+    opacity: .8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(1.3);
+  }
+}
+
+@keyframes wishFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(.3) rotate(-20deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(.7) rotate(35deg);
+  }
+}
+
+/* Полароид-открытка внутри письма */
+.polaroid {
+  position: relative;
+  align-self: center;
+  width: 224px;
+  background: #fffefb;
+  border: 2px solid #f0d7e0;
+  border-radius: 10px;
+  padding: 12px 12px 14px;
+  box-shadow: 0 8px 20px rgba(124, 54, 86, 0.12);
+  transform: rotate(-1.8deg);
+  margin: 4px 0 8px;
+  text-align: center;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  margin-left: -32px;
+  background: rgba(255, 209, 102, 0.78);
+  border-radius: 3px;
+  transform: rotate(2deg);
+}
+
+.polaroid-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffe4ec 0%, #fff2f6 64%, #cce8be 64%);
+  border: 1.5px solid #f4cad8;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 8px;
+  font: 700 1.25rem/1.1 Caveat, cursive;
+  color: var(--deep);
+}
+
+.letter-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+canvas#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@media (max-width: 420px) {
+  .ticket-main {
+    padding: 14px 10px 14px 14px;
+  }
+
+  .ticket-medallion {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ticket-title {
+    font-size: 1.05rem;
+  }
+
+  .ticket-stub {
+    padding: 14px 8px;
+  }
+
+  .ticket-stamp {
+    width: 50px;
+    height: 50px;
+    font-size: .5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .letter p {
+    opacity: 1;
+  }
+}
