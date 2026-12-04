@@ -906,8 +906,15 @@ function createPolaroid() {
       </svg>
     </div>
     <figcaption class="polaroid-caption"></figcaption>`;
-  wrap.querySelector(".polaroid-caption").textContent = POLAROID_CAPTION;
+  wrap.querySelector(".polaroid-caption").textContent = typeof POLAROID_CAPTION === "string" ? POLAROID_CAPTION : "С днём рождения, " + NAME + "!";
   return wrap;
+}
+
+function getLetterParagraphs() {
+  if (typeof LETTER_TEXT === "string" && LETTER_TEXT.trim()) {
+    return LETTER_TEXT.trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  }
+  return [NAME + ", с днём рождения!"];
 }
 
 async function downloadLetter(btn) {
@@ -915,8 +922,7 @@ async function downloadLetter(btn) {
     await document.fonts.ready;
   }
 
-  const lines = [NAME + ", с днём рождения!", ...LETTER, MEMORY, "Обнимаю" + (FROM ? ", " + FROM : "") + "!"]
-    .filter(Boolean);
+  const lines = getLetterParagraphs();
 
   const width = 920;
   const maxTextW = 740;
@@ -1097,14 +1103,12 @@ async function letter() {
   box.className = "letter";
   box.append(createPolaroid());
 
-  [NAME + ", с днём рождения!", ...LETTER, MEMORY, "Обнимаю" + (FROM ? ", " + FROM : "") + "!"]
-    .filter(Boolean)
-    .forEach((t, idx) => {
-      const p = document.createElement("p");
-      p.style.animationDelay = (0.14 + idx * 0.13) + "s";
-      p.textContent = t;
-      box.append(p);
-    });
+  getLetterParagraphs().forEach((t, idx) => {
+    const p = document.createElement("p");
+    p.style.animationDelay = (0.14 + idx * 0.13) + "s";
+    p.textContent = t;
+    box.append(p);
+  });
   panel.append(box);
 
   const actions = document.createElement("div");
