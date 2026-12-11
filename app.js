@@ -594,7 +594,7 @@ async function downloadCoupon(coupon, btn) {
   });
 
   const link = document.createElement("a");
-  link.download = "kupon-mubina-shokolad.png";
+  link.download = "kupon-farangiz-shokolad.png";
   if (canvas.toBlob) {
     canvas.toBlob(blob => {
       if (!blob) return;
@@ -931,18 +931,20 @@ async function downloadLetter(btn) {
 
   const wrapped = [];
   lines.forEach((paragraph, pIdx) => {
-    const words = paragraph.split(" ");
-    let cur = "";
-    words.forEach(w => {
-      const test = cur ? cur + " " + w : w;
-      if (probe.measureText(test).width > maxTextW && cur) {
-        wrapped.push(cur);
-        cur = w;
-      } else {
-        cur = test;
-      }
+    paragraph.split("\n").forEach(subLine => {
+      const words = subLine.trim().split(/\s+/);
+      let cur = "";
+      words.forEach(w => {
+        const test = cur ? cur + " " + w : w;
+        if (probe.measureText(test).width > maxTextW && cur) {
+          wrapped.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      });
+      if (cur) wrapped.push(cur);
     });
-    if (cur) wrapped.push(cur);
     if (pIdx < lines.length - 1) wrapped.push("");
   });
 
@@ -998,7 +1000,7 @@ async function downloadLetter(btn) {
   });
 
   const link = document.createElement("a");
-  link.download = "pismo-mubina.png";
+  link.download = "pismo-farangiz.png";
   if (canvas.toBlob) {
     canvas.toBlob(blob => {
       if (!blob) return;

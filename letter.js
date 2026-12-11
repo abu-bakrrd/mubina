@@ -2,24 +2,21 @@
 // Разделяй абзацы пустой строкой (Enter два раза).
 // Одинарные переносы строк внутри абзаца тоже аккуратно сохраняются.
 
-const POLAROID_CAPTION = "С днём рождения, Мубина!";
+const POLAROID_CAPTION = "Happy Birthday, Farangiz!";
 
 const LETTER_TEXT = `
-Дорогая Мубина.
+Dear Miss Farangiz,
 
-Мы знакомы не так давно, но за это короткое время ты успела стать важным человеком в моей жизни. Бывает, знаешь людей годами и так и не становишься им близким. А бывает, что встречаешь человека, и вскоре уже трудно представить, что когда-то вы не были знакомы.
+Happy Birthday! 🎂
 
-Я благодарен Богу за то, что Он свёл нас, и счастлив, что у меня есть такая подруга, как ты.
+On this special day, I want to say thank you from the bottom of my heart. You are not just a teacher to me. You are someone who showed me that English can be beautiful, interesting, and not scary at all.
 
-За этот период я понял, насколько ты чиста душой и добра нравом. Ты с уважением и терпением относишься к людям, даже когда они не похожи на тебя. Это редкое качество, и я очень его ценю. Рядом с тобой спокойно и можно быть собой. От тебя прям веет теплом.
+Thank you for your patience, your kindness, and for believing in me even when I didn't believe in myself. Every lesson with you makes me want to learn more and become better.
 
-Спасибо тебе за разговоры, за твою доброту и за тепло, которое ты даришь, может быть, сама того не замечая.
+I wish you good health, happiness, love, and peace in your heart. May your life be full of bright moments, and may all your dreams come true. You truly deserve the very best.
 
-В этот день я желаю тебе крепкого здоровья и душевного покоя. Пусть в твоём доме будет мир, а твои близкие будут здоровы и рядом. Пусть всё, о чём ты мечтаешь и просишь в молитвах, сбудется в самое лучшее время. Пусть трудности обходят тебя стороной, а если и встретятся, пусть у тебя хватит сил и найдутся люди, готовые поддержать. Я хочу, чтобы ты знала: я один из этих людей.
+I am so grateful to be your student!
 
-Оставайся такой же светлой, искренней и доброй. Пусть этот год принесёт тебе много поводов улыбаться, а у нашей дружбы будет долгая и хорошая история.
-
-С днём рождения, Мубина!
-
-С теплом и уважением, Абубакр.
+With respect and warm wishes,
+Abubakr
 `;

@@ -1150,6 +1150,7 @@ button:focus-visible {
 
 .letter p {
   margin: 0;
+  white-space: pre-line;
   opacity: 0;
   animation: letterLine .45s ease forwards;
 }
